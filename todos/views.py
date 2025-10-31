@@ -1,3 +1,12 @@
-from django.shortcuts import render
+from rest_framework import generics # import DRF's generics to use in the classes
 
-# Create your views here.
+from .models import Todo
+from .serializers import TodoSerializer
+
+class ListTodo(generics.ListAPIView): # create a new view subclassing ListAPIView
+    queryset = Todo.objects.all()
+    serializer_class = TodoSerializer
+
+class DetailTodo(generics.RetrieveAPIView): # creaete a new view subclasing RetrieveAPIView
+    queryset = Todo.objects.all()
+    serializer_class = TodoSerializer
